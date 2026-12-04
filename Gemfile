@@ -32,3 +32,8 @@ gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
 
 # Web server
 gem "webrick", "~> 1.8"
+
+# Tests
+group :test do
+  gem "html-proofer", "~> 5.0"
+end

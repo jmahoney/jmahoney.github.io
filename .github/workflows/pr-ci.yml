@@ -1,0 +1,61 @@
+name: PR CI
+
+on:
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Build with Jekyll
+        run: bundle exec jekyll build --strict_front_matter
+        env:
+          JEKYLL_ENV: production
+
+      # Broken internal links, missing images/alt text, bad scripts.
+      # External links are skipped: other sites being down shouldn't block merges.
+      - name: Check HTML
+        run: bundle exec htmlproofer _site --disable-external --no-enforce-https
+
+      - name: Smoke test
+        run: bundle exec ruby scripts/smoke_test.rb
+
+  # Merge Dependabot PRs once the build above has passed.
+  dependabot-merge:
+    needs: build
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'jmahoney/jmahoney.github.io'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write # to trigger the deploy workflow after merging
+    steps:
+      - name: Merge the PR
+        run: gh pr merge "$PR_URL" --squash --delete-branch
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Pushes made with GITHUB_TOKEN don't trigger other workflows,
+      # so kick off the Pages deploy explicitly.
+      - name: Trigger deploy
+        run: gh workflow run jekyll.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

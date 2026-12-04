@@ -4,7 +4,7 @@ title: Fighting Fantasy Combat in Twine
 category: Kata
 permalink: /fighting-fantasy-combat-in-twine
 ---
-<img src="https://cheerschopper.files.wordpress.com/2022/07/warlock-of-firetop-mountain.jpeg" width="433" height="728">
+<img src="https://cheerschopper.files.wordpress.com/2022/07/warlock-of-firetop-mountain.jpeg" alt="Cover of The Warlock of Firetop Mountain" width="433" height="728">
 
 August marks the 40th anniversary of the publication of _[The Warlock of Firetop Mountain](https://en.wikipedia.org/wiki/The_Warlock_of_Firetop_Mountain)_, the first volume of the _Fighting Fantasy_ series which combined elements of table-top roleplaying games and _Choose Your Own Adventure_ style books.
 

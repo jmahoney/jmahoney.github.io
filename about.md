@@ -3,7 +3,7 @@ layout: page
 title: About Joe Mahoney
 permalink: /about/
 ---
-<img src="/images/author-large.jpg" width="350" height="350">
+<img src="/images/author-large.jpg" alt="Joe Mahoney" width="350" height="350">
 
 I've been a programmer and manager in various software development roles since the late 90s. I'm also a [surf life guard and coach at Titahi Bay Surf Life Saving Club](https://www.titahibayslsc.org.nz/) during the summer. I'm an avid reader of books & comics, I love music, and I enjoy running and biking outdoors.
 

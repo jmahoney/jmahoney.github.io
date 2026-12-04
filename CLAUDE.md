@@ -104,3 +104,15 @@ bundle exec jekyll serve --livereload
 ```
 
 Verify the build completes without errors and check the rendered output at http://localhost:4000.
+
+Run the same checks CI runs on every pull request (`.github/workflows/pr-ci.yml`):
+```bash
+JEKYLL_ENV=production bundle exec jekyll build --strict_front_matter
+bundle exec htmlproofer _site --disable-external --no-enforce-https
+bundle exec ruby scripts/smoke_test.rb
+```
+
+- `htmlproofer` fails on broken internal links, images without `alt` text, and protocol-relative (`//...`) URLs.
+- `scripts/smoke_test.rb` checks that key pages, the feed, the sitemap and every post were built and look like real pages.
+
+Dependabot PRs are merged automatically once these checks pass.
